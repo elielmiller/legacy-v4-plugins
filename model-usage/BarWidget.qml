@@ -26,6 +26,25 @@ Item {
 
     property string barMetric: mainInstance?.barMetric ?? "prompts"
 
+    function resolveProviderIconColor(provider) {
+        const key = provider?.providerSettings?.iconColor ?? "";
+        switch (key) {
+            case "":
+            case "default":
+                return Color.mOnSurface;
+            case "primary":
+                return Color.mPrimary;
+            case "secondary":
+                return Color.mSecondary;
+            case "tertiary":
+                return Color.mTertiary;
+            case "error":
+                return Color.mError;
+            default:
+                return Color.mOnSurface;
+        }
+    }
+
     property string displayText: {
         if (!activeProvider)
             return "\u2014";
@@ -122,11 +141,12 @@ Item {
                 visible: !root.isBarVertical
                 spacing: Style.marginS
 
-                NIcon {
-                    icon: root.activeProvider?.providerIcon ?? "ai"
-                    pointSize: root.barFontSize
+                ProviderIcon {
+                    pluginApi: root.pluginApi
+                    provider: root.activeProvider
+                    pointSize: root.barFontSize * 1.3
                     applyUiScale: false
-                    color: Color.mPrimary
+                    iconColor: root.resolveProviderIconColor(root.activeProvider)
                     Layout.alignment: Qt.AlignVCenter
                 }
 
@@ -145,12 +165,13 @@ Item {
                 visible: root.isBarVertical
                 spacing: Style.marginXS
 
-                NIcon {
-                    icon: root.activeProvider?.providerIcon ?? "ai"
-                    pointSize: root.barFontSize
+                ProviderIcon {
+                    pluginApi: root.pluginApi
+                    provider: root.activeProvider
+                    pointSize: root.barFontSize * 1.3
                     applyUiScale: false
-                    color: Color.mPrimary
                     Layout.alignment: Qt.AlignHCenter
+                    iconColor: root.resolveProviderIconColor(root.activeProvider)
                 }
 
                 NText {

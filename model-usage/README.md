@@ -5,9 +5,9 @@ This plugin adds a compact usage capsule to the Noctalia bar and a detail panel 
 ## How it works
 
 - `Main.qml` wires provider modules and decides which provider is active.
-- `BarWidget.qml` shows one metric (`prompts`, `tokens`, or `usage`) for the active provider.
-- `Panel.qml` shows provider details like rate-limit usage, today stats, and recent activity.
-- `Settings.qml` controls enabled providers, API keys, and refresh behavior.
+- `BarWidget.qml` shows one metric (`prompts`, `tokens`, or `usage`) and the active provider icon.
+- `Panel.qml` shows provider details like rate-limit usage, today stats, recent activity, and provider icon.
+- `Settings.qml` controls enabled providers, API keys, icon colors, and refresh behavior.
 
 Current providers:
 
@@ -22,7 +22,8 @@ Current providers:
 2. Enable the providers you want.
 3. Add API keys for API-based providers (`OpenRouter`, `Zen`) or use environment variables.
 4. Choose the bar metric and refresh interval.
-5. Apply settings and open the panel to verify provider status.
+5. Optionally choose provider icon colors from the theme.
+6. Apply settings and open the panel to verify provider status.
 
 ## API key options
 

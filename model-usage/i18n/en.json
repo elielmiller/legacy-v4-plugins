@@ -1,5 +1,8 @@
 {
   "settings": {
+    "iconColors": {
+      "title": "Icon Colors"
+    },
     "providers": {
       "gemini": {
         "name": "Gemini",

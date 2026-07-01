@@ -27,6 +27,25 @@ Item {
         return ep[Math.min(selectedTabIndex, ep.length - 1)];
     }
 
+    function resolveProviderIconColor(provider) {
+        const key = provider?.providerSettings?.iconColor ?? "";
+        switch (key) {
+            case "":
+            case "default":
+                return Color.mOnSurface;
+            case "primary":
+                return Color.mPrimary;
+            case "secondary":
+                return Color.mSecondary;
+            case "tertiary":
+                return Color.mTertiary;
+            case "error":
+                return Color.mError;
+            default:
+                return Color.mOnSurface;
+        }
+    }
+
     Rectangle {
         id: panelContainer
         anchors.fill: parent
@@ -101,10 +120,12 @@ Item {
                         Layout.fillWidth: true
                         spacing: Style.marginM
 
-                        NIcon {
-                            icon: root.selectedProvider?.providerIcon ?? "ai"
+                        ProviderIcon {
+                            pluginApi: root.pluginApi
+                            provider: root.selectedProvider
                             pointSize: Style.fontSizeXXXL
-                            color: Color.mPrimary
+                            iconColor: root.resolveProviderIconColor(root.selectedProvider)
+                            Layout.alignment: Qt.AlignVCenter
                         }
 
                         NText {

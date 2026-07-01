@@ -10,10 +10,82 @@ ColumnLayout {
     readonly property color sectionBackgroundColor: Color.mSurfaceVariant
 
     property var editSettings: JSON.parse(JSON.stringify(pluginApi?.pluginSettings ?? pluginApi?.manifest?.metadata?.defaultSettings ?? {}))
+    readonly property var iconColorProviders: [
+        {
+            "id": "claude",
+            "name": "Claude Code",
+            "iconPath": "assets/icons/claude.svg"
+        },
+        {
+            "id": "codex",
+            "name": "Codex",
+            "iconPath": "assets/icons/codex.svg"
+        },
+        {
+            "id": "copilot",
+            "name": "Copilot",
+            "iconPath": "assets/icons/copilot.svg"
+        },
+        {
+            "id": "gemini",
+            "name": "Gemini",
+            "iconPath": "assets/icons/gemini.svg"
+        },
+        {
+            "id": "openrouter",
+            "name": "OpenRouter",
+            "iconPath": "assets/icons/openrouter.svg"
+        },
+        {
+            "id": "zen",
+            "name": "Zen",
+            "iconPath": "assets/icons/zen.svg"
+        }
+    ]
 
     function saveSettings() {
         pluginApi.pluginSettings = JSON.parse(JSON.stringify(root.editSettings));
         pluginApi.saveSettings();
+    }
+
+    function ensureProviderSettings(providerId) {
+        if (!editSettings.providers)
+            editSettings.providers = {};
+        if (!editSettings.providers[providerId])
+            editSettings.providers[providerId] = {};
+    }
+
+    function providerIconColor(providerId) {
+        return editSettings?.providers?.[providerId]?.iconColor ?? "";
+    }
+
+    function providerIconColorChoiceKey(providerId) {
+        const key = providerIconColor(providerId);
+        return key === "" ? "default" : key;
+    }
+
+    function setProviderIconColor(providerId, key) {
+        ensureProviderSettings(providerId);
+        editSettings.providers[providerId].iconColor = key === "default" ? "" : key;
+        editSettingsChanged();
+    }
+
+    function resolveIconColor(key) {
+        switch (key) {
+            case "":
+            case "default":
+                return Color.mOnSurface;
+            case "primary":
+                return Color.mPrimary;
+            case "secondary":
+                return Color.mSecondary;
+            case "tertiary":
+                return Color.mTertiary;
+            case "error":
+                return Color.mError;
+            default:
+                return Color.mPrimary;
+        }
     }
 
     spacing: Style.marginL
@@ -398,6 +470,66 @@ ColumnLayout {
                         if (!editSettings.providers.zen)
                             editSettings.providers.zen = {};
                         editSettings.providers.zen.apiKey = text;
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        Layout.fillWidth: true
+        color: root.sectionBackgroundColor
+        radius: Style.radiusS
+        implicitHeight: iconColorsColumn.implicitHeight + Style.marginXL
+
+        ColumnLayout {
+            id: iconColorsColumn
+            anchors {
+                left: parent.left
+                right: parent.right
+                top: parent.top
+                margins: Style.marginL
+            }
+            spacing: Style.marginM
+
+            NText {
+                text: pluginApi?.tr("settings.iconColors.title")
+                pointSize: Style.fontSizeL
+                font.weight: Style.fontWeightSemiBold
+                color: Color.mPrimary
+            }
+
+            Repeater {
+                model: root.iconColorProviders
+
+                RowLayout {
+                    required property var modelData
+
+                    Layout.fillWidth: true
+                    spacing: Style.marginM
+
+                    NText {
+                        text: modelData.name
+                        pointSize: Style.fontSizeM
+                        color: Color.mOnSurface
+                        Layout.fillWidth: true
+                    }
+
+                    ProviderIcon {
+                        pluginApi: root.pluginApi
+                        provider: ({
+                            "providerIconPath": modelData.iconPath,
+                            "providerIcon": "ai"
+                        })
+                        pointSize: Style.fontSizeXL
+                        iconColor: root.resolveIconColor(root.providerIconColor(modelData.id))
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    NColorChoice {
+                        Layout.preferredWidth: 180 * Style.uiScaleRatio
+                        currentKey: root.providerIconColorChoiceKey(modelData.id)
+                        onSelected: key => root.setProviderIconColor(modelData.id, key)
                     }
                 }
             }

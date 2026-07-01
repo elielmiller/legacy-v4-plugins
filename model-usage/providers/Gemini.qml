@@ -9,6 +9,7 @@ Item {
     property string providerId: "gemini"
     property string providerName: "Gemini"
     property string providerIcon: "ai"
+    property string providerIconPath: "assets/icons/gemini.svg"
     property bool enabled: false
     property bool ready: false
 

@@ -27,24 +27,30 @@
         "claude": {
           "enabled": false,
           "statsPath": "~/.claude/stats-cache.json",
-          "credentialsPath": "~/.claude/.credentials.json"
+          "credentialsPath": "~/.claude/.credentials.json",
+          "iconColor": ""
         },
         "codex": {
-          "enabled": false
+          "enabled": false,
+          "iconColor": ""
         },
         "copilot": {
-          "enabled": false
+          "enabled": false,
+          "iconColor": ""
         },
         "gemini": {
-          "enabled": false
+          "enabled": false,
+          "iconColor": ""
         },
         "openrouter": {
           "enabled": false,
-          "apiKey": ""
+          "apiKey": "",
+          "iconColor": ""
         },
         "zen": {
           "enabled": false,
-          "apiKey": ""
+          "apiKey": "",
+          "iconColor": ""
         }
       },
       "barDisplayMode": "active",
